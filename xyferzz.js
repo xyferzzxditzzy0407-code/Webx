@@ -414,10 +414,12 @@ async function saveFileMetadata(file, filePath, fileUrl) {
       file_url: fileUrl,
       expiration: 'permanent',
       expires_at: null
-    })
-    .select();
+    });
 
-  if (error) throw error;
+  if (error) {
+    console.error('METADATA ERROR:', error);
+    throw error;
+  }
 
   return data;
 }
