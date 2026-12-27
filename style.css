@@ -60,8 +60,21 @@ body {
   color: #333; font-size: .76rem; font-weight: 650;
 }
 .format-icon { font-size: 18px; }
-.info-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.info-card { min-width: 0; padding: 20px; }
+.info-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.info-card {
+  width: 100%;
+  padding: 20px;
+  border: 2px solid #000;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 7px 7px 0 #000;
+}
 .info-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; }
 .info-heading h3 { font-size: 1rem; font-weight: 900; }
 .wa-icon, .dev-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; border: 2px solid var(--ink); background: var(--accent); color: var(--ink); font-size: 17px; font-weight: 900; }
