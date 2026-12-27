@@ -406,41 +406,14 @@ dialog.addEventListener('click', (event) => {
 
 
 async function saveFileMetadata(file, filePath, fileUrl) {
-  const expirationElement = $('expiration');
-
-  if (!expirationElement) {
-    throw new Error('Elemen expiration tidak ditemukan.');
-  }
-
-  const expiration = expirationElement.value;
-
-  const durations = {
-  '1h': 60 * 60 * 1000,
-  '24h': 24 * 60 * 60 * 1000,
-  '7d': 7 * 24 * 60 * 60 * 1000,
-  '30d': 30 * 24 * 60 * 60 * 1000
-};
-
-  let expiresAt = null;
-
-  if (expiration !== 'permanent') {
-    const duration = durations[expiration];
-
-    if (!duration) {
-      throw new Error('Pilihan expiration tidak valid: ' + expiration);
-    }
-
-    expiresAt = new Date(Date.now() + duration).toISOString();
-  }
-
   const { data, error } = await supabaseClient
     .from('nekobox_files')
     .insert({
       file_name: file.name,
       file_path: filePath,
       file_url: fileUrl,
-      expiration,
-      expires_at: expiresAt
+      expiration: 'permanent',
+      expires_at: null
     })
     .select();
 
