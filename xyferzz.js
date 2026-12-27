@@ -191,23 +191,23 @@ dropZone.addEventListener('drop', (event) => {
   );
 });
 
+
 // ==========================================
 // UPLOAD FILE
 // ==========================================
-
 
 uploadBtn.addEventListener('click', async () => {
   if (!selectedFile || uploading) return;
 
   uploading = true;
-
   const file = selectedFile;
 
   fileInfo.classList.add('hidden');
   dropZone.classList.add('hidden');
   loading.classList.remove('hidden');
-
   uploadBtn.disabled = true;
+
+  let fileURL = null;
 
   try {
     const fileName = generateUniqueFileName(file);
@@ -228,15 +228,15 @@ uploadBtn.addEventListener('click', async () => {
       .map(encodeURIComponent)
       .join('/');
 
-    const fileURL =
-      `${window.location.origin}/file/${encodedPath}`;
+    fileURL = `${window.location.origin}/file/${encodedPath}`;
 
-    // Simpan metadata dan masa berlaku
+    // Simpan metadata
     await saveFileMetadata(file, data.path, fileURL);
 
+    // Tampilkan hasil upload
     showResult(fileURL, file.type);
 
-    await refreshStorageStats();
+    console.log('UPLOAD BERHASIL:', fileURL);
 
   } catch (error) {
     console.error('UPLOAD ERROR:', error);
@@ -246,14 +246,19 @@ uploadBtn.addEventListener('click', async () => {
     fileInfo.classList.remove('hidden');
     dropZone.classList.remove('hidden');
 
+    return;
+
   } finally {
     uploading = false;
-
     loading.classList.add('hidden');
     uploadBtn.disabled = false;
   }
-});
 
+  // Statistik tidak boleh menggagalkan status upload
+  refreshStorageStats().catch(error => {
+    console.error('STATISTICS ERROR:', error);
+  });
+});
 
 // ==========================================
 // SHOW UPLOAD RESULT
