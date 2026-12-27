@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/file/(.*)",
+      "destination": "https://usfqvarxbxfnhnkpcnss.supabase.co/storage/v1/object/public/media-publik/$1"
+    }
+  ]
+}
