@@ -377,6 +377,42 @@ dialog.addEventListener('click', (event) => {
 });
 
 // ==========================================
+// NEKOBOX AUTO EXPIRATION
+// ==========================================
+
+async function saveFileMetadata(file, filePath, fileUrl) {
+  const expiration = $('expiration').value;
+
+  const durations = {
+    '1jam': 60 * 60 * 1000,
+    '24jam': 24 * 60 * 60 * 1000,
+    '7hari': 7 * 24 * 60 * 60 * 1000,
+    '30hari': 30 * 24 * 60 * 60 * 1000
+  };
+
+  const expiresAt = expiration === 'permanent'
+    ? null
+    : new Date(Date.now() + durations[expiration]).toISOString();
+
+  const { data, error } = await supabaseClient
+    .from('nekobox_files')
+    .insert({
+      file_name: file.name,
+      file_path: filePath,
+      file_url: fileUrl,
+      expiration: expiration,
+      expires_at: expiresAt
+    });
+
+  if (error) {
+    console.error('Metadata error:', error);
+    throw error;
+  }
+
+  return data;
+}
+
+// ==========================================
 // INITIAL LOAD
 // ==========================================
 
