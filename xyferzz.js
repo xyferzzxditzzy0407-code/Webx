@@ -67,7 +67,7 @@ async function refreshStorageStats() {
     totalStorage.textContent = '...';
 
     const { data, error } = await supabaseClient.functions.invoke(
-      'nekobox-stats',
+      'quick-action',
       {
         method: 'GET'
       }
