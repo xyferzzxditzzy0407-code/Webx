@@ -265,41 +265,55 @@ uploadBtn.addEventListener('click', async () => {
 // ==========================================
 
 function showResult(url, mimeType) {
-  directUrlInput.value = url;
+  try {
+    directUrlInput.value = url;
 
-  previewContainer.replaceChildren();
+    previewContainer.replaceChildren();
 
-  if (mimeType.startsWith('image/')) {
-    htmlTagInput.value =
-      `<img src="${url}" alt="NekoBox Media">`;
+    if (mimeType.startsWith('image/')) {
+      htmlTagInput.value =
+        `<img src="${url}" alt="NekoBox Media">`;
 
-    const image = document.createElement('img');
+      const image = document.createElement('img');
+      image.src = url;
+      image.alt = 'Uploaded image';
 
-    image.src = url;
-    image.alt = 'Uploaded image';
+      image.onerror = () => {
+        console.warn('Image preview gagal dimuat:', url);
+      };
 
-    previewContainer.appendChild(image);
+      previewContainer.appendChild(image);
 
-  } else {
-    htmlTagInput.value =
-      `<video src="${url}" controls playsinline></video>`;
+    } else {
+      htmlTagInput.value =
+        `<video src="${url}" controls playsinline></video>`;
 
-    const video = document.createElement('video');
+      const video = document.createElement('video');
+      video.src = url;
+      video.controls = true;
+      video.playsInline = true;
 
-    video.src = url;
-    video.controls = true;
-    video.playsInline = true;
+      video.onerror = () => {
+        console.warn('Video preview gagal dimuat:', url);
+      };
 
-    previewContainer.appendChild(video);
+      previewContainer.appendChild(video);
+    }
+
+    resultBox.classList.remove('hidden');
+
+    window.scrollTo({
+      top: resultBox.offsetTop - 20,
+      behavior: 'smooth'
+    });
+
+    console.log('UPLOAD RESULT:', url);
+
+  } catch (error) {
+    console.error('SHOW RESULT ERROR:', error);
   }
-
-  resultBox.classList.remove('hidden');
-
-  window.scrollTo({
-    top: resultBox.offsetTop - 20,
-    behavior: 'smooth'
-  });
 }
+
 
 // ==========================================
 // COPY BUTTONS
