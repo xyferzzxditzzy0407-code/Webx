@@ -195,6 +195,7 @@ dropZone.addEventListener('drop', (event) => {
 // UPLOAD FILE
 // ==========================================
 
+
 uploadBtn.addEventListener('click', async () => {
   if (!selectedFile || uploading) return;
 
@@ -230,6 +231,9 @@ uploadBtn.addEventListener('click', async () => {
     const fileURL =
       `${window.location.origin}/file/${encodedPath}`;
 
+    // Simpan metadata dan masa berlaku
+    await saveFileMetadata(file, data.path, fileURL);
+
     showResult(fileURL, file.type);
 
     await refreshStorageStats();
@@ -249,6 +253,7 @@ uploadBtn.addEventListener('click', async () => {
     uploadBtn.disabled = false;
   }
 });
+
 
 // ==========================================
 // SHOW UPLOAD RESULT
