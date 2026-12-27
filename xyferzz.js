@@ -390,8 +390,15 @@ dialog.addEventListener('click', (event) => {
 // NEKOBOX AUTO EXPIRATION
 // ==========================================
 
+
 async function saveFileMetadata(file, filePath, fileUrl) {
-  const expiration = $('expiration').value;
+  const expirationElement = $('expiration');
+
+  if (!expirationElement) {
+    throw new Error('Elemen expiration tidak ditemukan.');
+  }
+
+  const expiration = expirationElement.value;
 
   const durations = {
     '1jam': 60 * 60 * 1000,
@@ -400,9 +407,17 @@ async function saveFileMetadata(file, filePath, fileUrl) {
     '30hari': 30 * 24 * 60 * 60 * 1000
   };
 
-  const expiresAt = expiration === 'permanent'
-    ? null
-    : new Date(Date.now() + durations[expiration]).toISOString();
+  let expiresAt = null;
+
+  if (expiration !== 'permanent') {
+    const duration = durations[expiration];
+
+    if (!duration) {
+      throw new Error('Pilihan expiration tidak valid: ' + expiration);
+    }
+
+    expiresAt = new Date(Date.now() + duration).toISOString();
+  }
 
   const { data, error } = await supabaseClient
     .from('nekobox_files')
@@ -410,17 +425,16 @@ async function saveFileMetadata(file, filePath, fileUrl) {
       file_name: file.name,
       file_path: filePath,
       file_url: fileUrl,
-      expiration: expiration,
+      expiration,
       expires_at: expiresAt
-    });
+    })
+    .select();
 
-  if (error) {
-    console.error('Metadata error:', error);
-    throw error;
-  }
+  if (error) throw error;
 
   return data;
 }
+
 
 // ==========================================
 // INITIAL LOAD
